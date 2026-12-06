@@ -303,10 +303,10 @@ body {
 
 
 /*========================================
-  PROJECT CARD CARET
+  PROJECT CARD CARET (old)
   ========================================*/
 
-.caret {
+/* .caret {
   display: inline-block;
   width: 0;
   height: 0;
@@ -321,7 +321,7 @@ body {
   .group:hover .caret {
     color: #1B1A1F;
   }
-}
+} */
 
 
 /*========================================

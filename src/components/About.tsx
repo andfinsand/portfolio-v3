@@ -169,7 +169,15 @@ export default function About() {
                                 height={480}
                                 quality={95}
                                 sizes="(max-width: 768px) 250px, 480px"
-                                className="relative rounded-full md:rounded-none md:rounded-br-3xl xl:rounded-br-none w-[250px] h-[250px] md:w-[450px] md:h-[450px]"
+                                className="
+                                    relative rounded-full brightness-[0.95]
+                                    md:max-[839px]:translate-x-10
+                                    md:rounded-none md:rounded-br-3xl
+                                    xl:rounded-br-none
+                                    w-[250px] h-[250px] md:w-[450px] md:h-[450px]
+                                    xl:[mask-image:linear-gradient(to_right,black_94%,transparent_100%)]
+                                    xl:[-webkit-mask-image:linear-gradient(to_right,black_94%,transparent_100%)]
+                                "
                             />
                         </div>
                     </div>

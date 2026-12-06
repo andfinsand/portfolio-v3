@@ -28,6 +28,7 @@ export default function Center() {
                         demo={project.demo}
                         projectUrl={project.projectUrl}
                         github={project.github}
+                        sourceNote={project.sourceNote}
                         description={project.description}
                         technical={project.technical}
                         technologyBadge={project.technologyBadge}

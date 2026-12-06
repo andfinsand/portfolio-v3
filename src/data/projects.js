@@ -1,11 +1,46 @@
 export const projectsData = [
     {
+        name: "Sidekick",
+        subtitle: "Internal Case Automation Suite",
+        thumbnail: "/thumbnail-sidekick.webp",
+        demo: "/demo-sidekick.mp4",
+        projectUrl: "",
+        github: "",
+        sourceNote: "proprietary",
+        description: "Sidekick began as a fix for a recurring problem in Invivo, a proprietary dental implant planning tool: it had no quick way to swap implant site numbers. Every swap meant placeholders and manually superimposing implants one at a time, with each placement risking misalignment. \n\nWhat began as a single-purpose tool has grown into a four-feature desktop application for Osteoid's Surgical Guide department, handling site number swapping, precise implant repositioning, automated handoff from the internal case management system to FedEx return labels, and AI-drafted emails to doctors about case-specific issues. \n\nEach feature replaces a repetitive manual workflow with a purpose-built tool, cutting tasks like email drafting from five to ten minutes down to under thirty seconds. Because these tasks recur constantly, the time saved compounds. The app is now part of the department's daily workflow, and it ships as a self-contained Windows build that colleagues can run without installing anything.",
+        technical: {
+            intro: "Sidekick is organized as a GUI layer over shared core modules for file parsing, credential storage, and web automation, so each tool builds on the same foundations.",
+            bullets: [
+                {
+                    label: "Site switch tool",
+                    text: "Parses and rewrites the proprietary .inv file format directly, modifying only the attributes relevant to the operation. It rewrites implant ID values across implant sites and anchor pins, with conflict detection to prevent duplicate assignments before a file is saved.",
+                },
+                {
+                    label: "Implant shift tool",
+                    text: "Uses the same direct file rewriting for precise vertical implant repositioning. The user enters an exact displacement down to a tenth of a millimeter, and Sidekick uses quaternion math to derive the implant's axis of travel and apply the requested translation programmatically.",
+                },
+                {
+                    label: "Complaint automation tool",
+                    text: "Uses Playwright to authenticate with the company's internal case management system, retrieve complaint record fields, and prefill a FedEx return label.",
+                },
+                {
+                    label: "Email assistant",
+                    text: "The most technically involved feature. It was fine-tuned on hundreds of real issue descriptions paired with the emails written for them, collected and labeled from technician notes, then uses the OpenAI API to generate a draft from a short description of the issue. Sensitive case data is retrieved separately from the case management system and merged with the generated email locally, so case-specific data is not sent to the OpenAI API.",
+                },
+            ],
+            outro: "Across the suite, credentials are stored securely through Windows Credential Manager using keyring, and the application is packaged with PyInstaller into a distributable folder. Releases are versioned and tracked through Git tags.",
+        },
+        technologyBadge: ["Python", "Customtkinter", "OpenAI API", "Playwright", "NumPy"],
+        exampleImages: ""
+    },
+    {
         name: "That's What She Threads",
         subtitle: "E-Commerce Apparel Store",
         thumbnail: "/thumbnail-thats-what-she-threads.webp",
         demo: "/demo-thats-what-she-threads.mp4",
         projectUrl: "https://thatswhatshethreads.shop/",
         github: "",
+        sourceNote: "client",
         description: "An e-commerce hub for That's What She Threads, a Santa Cruz-based t-shirt retailer blending premium quality with playful wit. Designed for the professionally unprofessional, it offers durable, well-fitted tees and a smooth shopping experience, from cart to delivery.",
         technical: "That's What She Threads is a responsive e-commerce platform built with Next.js, leveraging MongoDB for order tracking and Sanity CMS for real-time product updates (titles, pricing, mockups). Stripe powers payments, with webhooks syncing orders to the Printful API for seamless print-on-demand fulfillment and automated shipping updates. Optimized for performance and SEO, it achieves Lighthouse scores of 98+ across desktop metrics, with UI/UX designed in Figma and enhanced by scripts automating content uploads and image optimization via Cloudinary.",
         technologyBadge: ["Next.js", "MongoDB", "Sanity", "Stripe"],
@@ -47,18 +82,18 @@ export const projectsData = [
         technologyBadge: ["Next.js", "TypeScript", "TailwindCSS", "HTML5", "Figma"],
         exampleImages: ""
     },
-    {
-        name: "Finsand Design",
-        subtitle: "Architecture Portfolio",
-        thumbnail: "/thumbnail-finsand-design.webp",
-        demo: "/demo-finsand-design.mp4",
-        projectUrl: "https://finsanddesign.com/",
-        github: "",
-        description: "An architectural portfolio showcasing designs for residential homes, commercial buildings, and government centers. Learn about ADUs or the process of working with an architect to design your custom dream home.",
-        technical: "Finsand Design was built with WordPress and customized with PHP and Javascript for dynamic functionality. Sass was leveraged to organize and manage CSS styling. Images were originally archived and AI image upscalers and Gimp were used for restoration. The logo and visual aesthetics were designed with Figma.",
-        technologyBadge: ["WordPress", "Javascript", "Sass", "PHP", "Figma"],
-        exampleImages: ""
-    },
+    // {
+    //     name: "Finsand Design",
+    //     subtitle: "Architecture Portfolio",
+    //     thumbnail: "/thumbnail-finsand-design.webp",
+    //     demo: "/demo-finsand-design.mp4",
+    //     projectUrl: "https://finsanddesign.com/",
+    //     github: "",
+    //     description: "An architectural portfolio showcasing designs for residential homes, commercial buildings, and government centers. Learn about ADUs or the process of working with an architect to design your custom dream home.",
+    //     technical: "Finsand Design was built with WordPress and customized with PHP and Javascript for dynamic functionality. Sass was leveraged to organize and manage CSS styling. Images were originally archived and AI image upscalers and Gimp were used for restoration. The logo and visual aesthetics were designed with Figma.",
+    //     technologyBadge: ["WordPress", "Javascript", "Sass", "PHP", "Figma"],
+    //     exampleImages: ""
+    // },
     {
         name: "Apefolio",
         subtitle: "Crypto Portfolio",

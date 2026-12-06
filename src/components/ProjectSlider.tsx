@@ -1,6 +1,21 @@
 import Image from "next/image";
 import ProjectTechBadge from "./ProjectTechBadge";
 
+type TechnicalBullet = {
+    label: string;
+    text: string;
+};
+
+export type TechnicalContent =
+    | string
+    | { intro?: string; bullets: TechnicalBullet[]; outro?: string };
+
+const SOURCE_NOTES: Record<string, string> = {
+    client: "Client project, source code is private",
+    proprietary: "Built on proprietary company code",
+    default: "Source code is not public",
+};
+
 type ProjectSliderProps = {
     showSlide: boolean;
     toggleSlider: () => void;
@@ -8,13 +23,21 @@ type ProjectSliderProps = {
     subtitle: string;
     projectUrl: string;
     github: string;
+    sourceNote?: string;
     description: string;
-    technical: string;
+    technical: TechnicalContent;
     technologyBadge: string[];
     exampleImages: string;
 };
 
-export default function ProjectSlider({ showSlide, toggleSlider, name, subtitle, projectUrl, github, description, technical, technologyBadge }: ProjectSliderProps) {
+export default function ProjectSlider({ showSlide, toggleSlider, name, subtitle, projectUrl, github, sourceNote, description, technical, technologyBadge }: ProjectSliderProps) {
+    const isVideoOnly = !projectUrl;
+    const projectTooltip = isVideoOnly ? "Demo video unavailable" : "Visit live site";
+    const hasGithub = Boolean(github);
+    const tooltip = hasGithub
+        ? "View source code"
+        : SOURCE_NOTES[sourceNote ?? "default"] ?? sourceNote;
+
     return (
         <>
 
@@ -30,42 +53,79 @@ export default function ProjectSlider({ showSlide, toggleSlider, name, subtitle,
 
                             {/* Project name */}
                             <a
-                                href={projectUrl}
-                                title="Visit live site"
+                                href={projectUrl || undefined}
+                                title={projectTooltip}
                                 target="_blank"
-                                className="group flex flex-row w-auto gap-0.5 tracking-wide font-medium hover:text-white/50 duration-100"
+                                rel="noopener noreferrer"
+                                className={`group flex flex-row w-auto gap-0.5 tracking-wide font-medium duration-100 ${isVideoOnly ? "cursor-not-allowed" : "hover:text-white/50"}`}
                             >
-
                                 {name}
 
-                                <Image
-                                    src="/icon-external-link.svg"
-                                    alt="Open external link icon"
-                                    width={20}
-                                    height={20}
-                                    priority={true}
-                                    className="w-3.5 xl:w-5 group-hover:brightness-[.5] duration-100 mb-1"
-                                />
+                                {isVideoOnly ? (
+                                    <Image
+                                        src="/icon-play-circle.svg"
+                                        alt="Play demo video icon"
+                                        width={20}
+                                        height={20}
+                                        className="w-4 xl:w-5 ml-0.5"
+                                    />
+                                ) : (
+                                    <Image
+                                        src="/icon-external-link.svg"
+                                        alt="Open external link icon"
+                                        width={20}
+                                        height={20}
+                                        priority={true}
+                                        className="w-3.5 xl:w-5 group-hover:brightness-[.5] duration-100 mb-1"
+                                    />
+                                )}
                             </a>
 
                             <div className="flex gap-6">
 
                                 {/* Github icon */}
-                                {github && (
-                                    <a
-                                        href={github}
-                                        title="View source code"
-                                        target="_blank"
+                                <div className="relative group">
+                                    {hasGithub ? (
+                                        <a
+                                            href={github}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label="View source code"
+                                        >
+                                            <Image
+                                                src="/icon-github-project.svg"
+                                                alt="Github logo"
+                                                width={24}
+                                                height={24}
+                                                className="w-6 hover:brightness-[.5] duration-100"
+                                            />
+                                        </a>
+                                    ) : (
+                                        <span
+                                            role="img"
+                                            aria-label={tooltip}
+                                            aria-disabled="true"
+                                            className="block cursor-not-allowed"
+                                        >
+                                            <Image
+                                                src="/icon-github-project.svg"
+                                                alt=""
+                                                width={24}
+                                                height={24}
+                                                className="w-6 opacity-30 grayscale"
+                                            />
+                                        </span>
+                                    )}
+
+                                    {/* Tooltip */}
+                                    <span
+                                        className="pointer-events-none absolute right-0 top-full mt-2 z-10
+                                                whitespace-nowrap rounded bg-black/80 px-2 py-1 text-xs text-white
+                                                opacity-0 transition-opacity duration-100 group-hover:opacity-100"
                                     >
-                                        <Image
-                                            src="/icon-github-project.svg"
-                                            alt="Github logo"
-                                            width={24}
-                                            height={24}
-                                            className="w-6 hover:brightness-[.5] duration-100"
-                                        />
-                                    </a>
-                                )}
+                                        {tooltip}
+                                    </span>
+                                </div>
 
                                 {/* Info button to display project slide */}
                                 <button
@@ -75,7 +135,18 @@ export default function ProjectSlider({ showSlide, toggleSlider, name, subtitle,
                                     type="button"
                                     aria-expanded={showSlide}
                                     className="group flex justify-center cursor-pointer border-2 border-[#E7E7E7] rounded-[4px] w-6 h-[23.5px] hover:bg-[#E7E7E7] duration-100">
-                                    <span aria-hidden="true" className={`caret self-center transition-all duration-100 ${showSlide ? "transform rotate-180" : ""}`}></span>
+                                    <span
+                                        aria-hidden="true"
+                                        className={`self-center transition-all duration-100 ${showSlide ? "rotate-180" : ""}`}
+                                    >
+                                        <Image
+                                            src="/icon-chevron.svg"
+                                            alt=""
+                                            width={24}
+                                            height={24}
+                                            className="w-6 hover:brightness-[0] duration-100"
+                                        />
+                                    </span>
                                 </button>
                             </div>
                         </div>
@@ -100,13 +171,33 @@ export default function ProjectSlider({ showSlide, toggleSlider, name, subtitle,
                             {/* Description */}
                             <div className="flex flex-col gap-5">
                                 <div className="font-semibold">Description</div>
-                                <div className="leading-normal text-white/80 text-sm">{description}</div>
+                                <div className="leading-normal text-white/80 text-sm whitespace-pre-line">{description}</div>
                             </div>
 
                             {/* Technical */}
                             <div className="flex flex-col gap-5">
                                 <div className="font-semibold">Technical</div>
-                                <div className="leading-normal text-white/80 text-sm">{technical}</div>
+
+                                {typeof technical === "string" ? (
+                                    <div className="leading-normal text-white/80 text-sm whitespace-pre-line">
+                                        {technical}
+                                    </div>
+                                ) : (
+                                    <div className="flex flex-col gap-4 leading-normal text-white/80 text-sm">
+                                        {technical.intro && <p>{technical.intro}</p>}
+
+                                        <ul className="list-disc pl-5 flex flex-col gap-2 marker:text-white/50">
+                                            {technical.bullets.map((bullet, index) => (
+                                                <li key={index}>
+                                                    <span className="font-semibold text-white/90">{bullet.label}:</span>{" "}
+                                                    {bullet.text}
+                                                </li>
+                                            ))}
+                                        </ul>
+
+                                        {technical.outro && <p>{technical.outro}</p>}
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>

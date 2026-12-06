@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import ProjectSlider from "./ProjectSlider"
+import ProjectSlider, { TechnicalContent } from "./ProjectSlider"
 
 type ProjectCardProps = {
     name: string;
@@ -11,18 +11,21 @@ type ProjectCardProps = {
     demo: string;
     projectUrl: string;
     github: string;
+    sourceNote?: string;
     description: string;
-    technical: string;
+    technical: TechnicalContent;
     technologyBadge: string[];
     exampleImages: string;
 };
 
-export default function ProjectCard({ name, subtitle, thumbnail, demo, projectUrl, github, description, technical, technologyBadge, exampleImages }: ProjectCardProps) {
+export default function ProjectCard({ name, subtitle, thumbnail, demo, projectUrl, github, sourceNote, description, technical, technologyBadge, exampleImages }: ProjectCardProps) {
     const [isVideoPlaying, setIsVideoPlaying] = useState(false);
     const videoRef = useRef<HTMLVideoElement | null>(null);
     const [showSlide, setShowSlide] = useState<boolean>(false);
     const [showVideo, setShowVideo] = useState(false);
     const [supportsHover, setSupportsHover] = useState(false);
+    const isVideoOnly = !projectUrl;
+    const tooltip = isVideoOnly ? "Demo video unavailable" : "Visit live site";
 
     // Detect hover support
     useEffect(() => {
@@ -80,10 +83,11 @@ export default function ProjectCard({ name, subtitle, thumbnail, demo, projectUr
 
                     {/* Link to project layer */}
                     <a
-                        href={projectUrl}
-                        title="Visit live site"
+                        href={projectUrl || undefined}
+                        title={tooltip}
                         target="_blank"
-                        className="flex w-full h-[calc(80%+5px)] md:h-[calc(80%+17px)]"
+                        rel="noopener noreferrer"
+                        className={`flex w-full h-[calc(80%+5px)] md:h-[calc(80%+17px)] ${isVideoOnly ? "cursor-not-allowed" : ""}`}
                     >
 
                         {/* Video */}
@@ -123,6 +127,7 @@ export default function ProjectCard({ name, subtitle, thumbnail, demo, projectUr
                     subtitle={subtitle}
                     projectUrl={projectUrl}
                     github={github}
+                    sourceNote={sourceNote}
                     description={description}
                     technical={technical}
                     technologyBadge={technologyBadge}
