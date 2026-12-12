@@ -84,7 +84,7 @@ export default function Banner() {
                                     <span className="gradient-text-reverse">
                                         20
                                     </span>
-                                    25
+                                    27
                                 </div>
                             </div>
                         </div>
