@@ -19,6 +19,7 @@ const SOURCE_NOTES: Record<string, string> = {
 type ProjectSliderProps = {
     showSlide: boolean;
     toggleSlider: () => void;
+    onPlayVideo: () => void;
     name: string;
     subtitle: string;
     projectUrl: string;
@@ -30,9 +31,9 @@ type ProjectSliderProps = {
     exampleImages: string;
 };
 
-export default function ProjectSlider({ showSlide, toggleSlider, name, subtitle, projectUrl, github, sourceNote, description, technical, technologyBadge }: ProjectSliderProps) {
+export default function ProjectSlider({ showSlide, toggleSlider, onPlayVideo, name, subtitle, projectUrl, github, sourceNote, description, technical, technologyBadge }: ProjectSliderProps) {
     const isVideoOnly = !projectUrl;
-    const projectTooltip = isVideoOnly ? "Demo video unavailable" : "Visit live site";
+    const projectTooltip = isVideoOnly ? "Watch demo video" : "Visit live site";
     const hasGithub = Boolean(github);
     const tooltip = hasGithub
         ? "View source code"
@@ -52,34 +53,51 @@ export default function ProjectSlider({ showSlide, toggleSlider, name, subtitle,
                         <div className="flex justify-between">
 
                             {/* Project name */}
-                            <a
-                                href={projectUrl || undefined}
-                                title={projectTooltip}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={`group flex flex-row w-auto gap-0.5 tracking-wide font-medium duration-100 ${isVideoOnly ? "cursor-not-allowed" : "hover:text-white/50"}`}
-                            >
-                                {name}
-
-                                {isVideoOnly ? (
+                            {(() => {
+                                const titleClasses = `group flex flex-row w-auto gap-0.5 tracking-wide font-medium duration-100 hover:text-white/50`;
+                                const playIcon = (
                                     <Image
                                         src="/icon-play-circle.svg"
-                                        alt="Play demo video icon"
+                                        alt=""
                                         width={20}
                                         height={20}
-                                        className="w-4 xl:w-5 ml-0.5"
-                                    />
-                                ) : (
+                                        className="w-4 xl:w-5 group-hover:brightness-[.5] duration-100 ml-0.5" />
+                                );
+                                const linkIcon = (
                                     <Image
                                         src="/icon-external-link.svg"
-                                        alt="Open external link icon"
+                                        alt=""
                                         width={20}
                                         height={20}
                                         priority={true}
                                         className="w-3.5 xl:w-5 group-hover:brightness-[.5] duration-100 mb-1"
                                     />
-                                )}
-                            </a>
+                                );
+
+                                return isVideoOnly ? (
+                                    <button
+                                        type="button"
+                                        onClick={onPlayVideo}
+                                        title={projectTooltip}
+                                        aria-label={`Play ${name} demo video`}
+                                        className={`${titleClasses} cursor-pointer`}
+                                    >
+                                        {name}
+                                        {playIcon}
+                                    </button>
+                                ) : (
+                                    <a
+                                        href={projectUrl}
+                                        title={projectTooltip}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={titleClasses}
+                                    >
+                                        {name}
+                                        {linkIcon}
+                                    </a>
+                                );
+                            })()}
 
                             <div className="flex gap-6">
 
