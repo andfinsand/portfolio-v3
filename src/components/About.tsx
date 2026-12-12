@@ -5,7 +5,7 @@ import Image from "next/image";
 import "aos/dist/aos.css";
 
 export default function About() {
-    const titles = ["Web Developer", "Software Engineer", "UI/UX Designer"];
+    const titles = ["Web Developer", "Software Engineer", "QA Automation Engineer", "UI/UX Designer"];
     const [index, setIndex] = useState(0);
 
     // Cycling professional titles
