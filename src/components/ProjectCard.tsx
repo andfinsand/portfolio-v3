@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import ProjectSlider, { TechnicalContent } from "./ProjectSlider"
+import VideoModal from "./VideoModal";
 
 type ProjectCardProps = {
     name: string;
@@ -23,9 +24,10 @@ export default function ProjectCard({ name, subtitle, thumbnail, demo, projectUr
     const videoRef = useRef<HTMLVideoElement | null>(null);
     const [showSlide, setShowSlide] = useState<boolean>(false);
     const [showVideo, setShowVideo] = useState(false);
+    const [showVideoModal, setShowVideoModal] = useState(false);
     const [supportsHover, setSupportsHover] = useState(false);
     const isVideoOnly = !projectUrl;
-    const tooltip = isVideoOnly ? "Demo video unavailable" : "Visit live site";
+    const tooltip = isVideoOnly ? "Watch demo video" : "Visit live site";
 
     // Detect hover support
     useEffect(() => {
@@ -82,47 +84,68 @@ export default function ProjectCard({ name, subtitle, thumbnail, demo, projectUr
                 >
 
                     {/* Link to project layer */}
-                    <a
-                        href={projectUrl || undefined}
-                        title={tooltip}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`flex w-full h-[calc(80%+5px)] md:h-[calc(80%+17px)] ${isVideoOnly ? "cursor-not-allowed" : ""}`}
-                    >
+                    {(() => {
+                        const layerClasses = "flex w-full h-[calc(80%+5px)] md:h-[calc(80%+17px)]";
+                        const layerContents = (
+                            <>
+                                {/* Video */}
+                                {supportsHover && (
+                                    <video
+                                        loop
+                                        muted
+                                        preload="metadata"
+                                        ref={videoRef}
+                                        style={videoStyle}
+                                        className="absolute inset-0 object-cover rounded-2xl w-full h-[calc(80%+5px)] md:h-[calc(80%+17px)]"
+                                    >
+                                        <source
+                                            src={demo}
+                                            type="video/mp4"
+                                        />
+                                    </video>
+                                )}
 
-                        {/* Video */}
-                        {supportsHover && (
-                            <video
-                                loop
-                                muted
-                                preload="metadata"
-                                ref={videoRef}
-                                style={videoStyle}
-                                className="absolute inset-0 object-cover rounded-2xl w-full h-[calc(80%+5px)] md:h-[calc(80%+17px)]"
-                            >
-                                <source
-                                    src={demo}
-                                    type="video/mp4"
+                                {/* Image */}
+                                <Image
+                                    src={thumbnail}
+                                    alt="Project logo"
+                                    width={548}
+                                    height={475}
+                                    sizes="(max-width: 768px) 100vw, 548px"
+                                    className="absolute inset-0 object-cover h-[calc(80%+5px)] md:h-[calc(80%+17px)] rounded-2xl w-full"
                                 />
-                            </video>
-                        )}
+                            </>
+                        );
 
-                        {/* Image */}
-                        <Image
-                            src={thumbnail}
-                            alt="Project logo"
-                            width={548}
-                            height={475}
-                            sizes="(max-width: 768px) 100vw, 548px"
-                            className="absolute inset-0 object-cover h-[calc(80%+5px)] md:h-[calc(80%+17px)] rounded-2xl w-full"
-                        />
-                    </a>
+                        return isVideoOnly ? (
+                            <button
+                                type="button"
+                                onClick={() => setShowVideoModal(true)}
+                                title={tooltip}
+                                aria-label={`Play ${name} demo video`}
+                                className={`${layerClasses} cursor-pointer`}
+                            >
+                                {layerContents}
+                            </button>
+                        ) : (
+                            <a
+                                href={projectUrl}
+                                title={tooltip}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={layerClasses}
+                            >
+                                {layerContents}
+                            </a>
+                        );
+                    })()}
                 </div>
 
                 {/* Project information slide */}
                 <ProjectSlider
                     showSlide={showSlide}
                     toggleSlider={toggleSlider}
+                    onPlayVideo={() => setShowVideoModal(true)}
                     name={name}
                     subtitle={subtitle}
                     projectUrl={projectUrl}
@@ -134,6 +157,15 @@ export default function ProjectCard({ name, subtitle, thumbnail, demo, projectUr
                     exampleImages={exampleImages}
                 />
             </div>
+
+            {isVideoOnly && (
+                <VideoModal
+                    open={showVideoModal}
+                    onClose={() => setShowVideoModal(false)}
+                    src={demo}
+                    title={name}
+                />
+            )}
         </>
     );
 }
